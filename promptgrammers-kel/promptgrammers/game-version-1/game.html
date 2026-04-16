@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROMPTGRAMMERS - MATCH</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-body">
+  <div class="scanlines"></div>
+  <div class="crt-overlay"></div>
+  <div id="crackOverlay" class="crack-overlay hidden"></div>
+  <div id="crashOverlay" class="crash-overlay hidden">
+    <div class="crash-content">
+      <div class="crash-header">SYSTEM FAILURE</div>
+      <div class="crash-body">
+        <p>FATAL ERROR: OUT_OF_LIVES</p>
+        <p>Process terminated. Switching to spectator mode...</p>
+        <div class="crash-stack">
+          <p>at Player.answer() — WRONG</p>
+          <p>at Round.evaluate() — FAILED</p>
+          <p>at Game.run() — ELIMINATED</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <!-- Top Bar: Room Code + Question Counter -->
+    <div class="game-top-bar">
+      <div class="room-info">
+        <span class="label">ROOM</span>
+        <div class="room-code-row">
+          <span id="gameRoomCode" class="value">------</span>
+          <button id="copyGameRoomCodeBtn" class="copy-btn" title="Copy room code">COPY</button>
+          <span id="copyGameRoomCodeFeedback" class="copy-feedback hidden">COPIED!</span>
+        </div>
+      </div>
+      <div class="question-counter">
+        <span id="currentQ">0</span> / <span id="totalQ">0</span>
+      </div>
+      <div class="category-info">
+        <span id="gameCategory" class="value">---</span>
+      </div>
+    </div>
+
+    <!-- Virtual Table -->
+    <div class="virtual-table">
+      <!-- Players around the table -->
+      <div id="playersArea" class="players-area"></div>
+
+      <!-- Center: Question -->
+      <div id="questionArea" class="question-area">
+        <div class="question-text" id="questionText">Waiting for question...</div>
+        <div id="answersArea" class="answers-area">
+          <button class="answer-btn" data-answer="a" id="answerA"><span class="answer-letter">A</span><span class="answer-text" id="answerAText"></span></button>
+          <button class="answer-btn" data-answer="b" id="answerB"><span class="answer-letter">B</span><span class="answer-text" id="answerBText"></span></button>
+          <button class="answer-btn" data-answer="c" id="answerC"><span class="answer-letter">C</span><span class="answer-text" id="answerCText"></span></button>
+          <button class="answer-btn" data-answer="d" id="answerD"><span class="answer-letter">D</span><span class="answer-text" id="answerDText"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timer Bar -->
+    <div class="timer-section">
+      <div class="timer-bar-container">
+        <div id="timerBar" class="timer-bar"></div>
+      </div>
+      <div class="timer-text">
+        <span id="timerSeconds">0.0</span>s
+      </div>
+    </div>
+
+    <!-- Answer Result Flash -->
+    <div id="resultFlash" class="result-flash hidden">
+      <div id="resultIcon" class="result-icon"></div>
+      <div id="resultText" class="result-text"></div>
+    </div>
+
+    <!-- Spectator Banner -->
+    <div id="spectatorBanner" class="spectator-banner hidden">
+      <span class="spectator-icon">&#x1F441;</span> SPECTATOR MODE — You are eliminated
+    </div>
+  </div>
+
+  <!-- End Screen -->
+  <div id="endScreen" class="end-screen hidden">
+    <div class="end-content">
+      <div class="end-title glitch" data-text="GAME OVER" id="endTitle">GAME OVER</div>
+      <div id="winnerDisplay" class="winner-display"></div>
+      <div id="finalScores" class="final-scores"></div>
+      <div id="readyPlayerSection" class="ready-player-section">
+        <label class="section-label">PLAY AGAIN?</label>
+        <div id="readyPlayerList" class="ready-player-list"></div>
+      </div>
+      <button id="playAgainBtn" class="action-btn primary-btn">PLAY AGAIN</button>
+      <button id="replayBtn" class="action-btn secondary-btn">BACK TO LOBBY</button>
+    </div>
+  </div>
+
+  <script src="js/supabase-client.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

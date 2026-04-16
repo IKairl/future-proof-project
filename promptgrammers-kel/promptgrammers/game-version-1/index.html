@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROMPTGRAMMERS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lobby-body">
+  <div class="scanlines"></div>
+  <div class="crt-overlay"></div>
+
+  <div class="lobby-container">
+    <header class="lobby-header">
+      <h1 class="glitch" data-text="PROMPTGRAMMERS">PROMPTGRAMMERS</h1>
+      <p class="subtitle">// SURVIVE THE CODE //</p>
+    </header>
+
+    <div class="lobby-content">
+      <!-- Player Name -->
+      <div class="section player-name-section">
+        <label class="section-label">IDENTIFY YOURSELF</label>
+        <input type="text" id="playerName" class="input-field" placeholder="Enter callsign..." maxlength="12" autocomplete="off">
+      </div>
+
+      <!-- Category Selection -->
+      <div class="section category-section">
+        <label class="section-label">SELECT LANGUAGE</label>
+        <div class="option-group" id="categoryGroup">
+          <button class="option-btn" data-value="java">JAVA</button>
+          <button class="option-btn" data-value="csharp">C#</button>
+          <button class="option-btn" data-value="python">PYTHON</button>
+        </div>
+      </div>
+
+      <!-- Timer Difficulty -->
+      <div class="section timer-section">
+        <label class="section-label">TIMER PRESSURE</label>
+        <div class="option-group" id="timerGroup">
+          <button class="option-btn" data-value="easy">EASY<span class="sub-label">20s</span></button>
+          <button class="option-btn" data-value="medium">MEDIUM<span class="sub-label">12s</span></button>
+          <button class="option-btn" data-value="hard">HARD<span class="sub-label">7s</span></button>
+        </div>
+      </div>
+
+      <!-- Question Count -->
+      <div class="section questions-section">
+        <label class="section-label">QUESTION COUNT</label>
+        <div class="option-group" id="questionsGroup">
+          <button class="option-btn" data-value="10">10</button>
+          <button class="option-btn" data-value="20">20</button>
+          <button class="option-btn" data-value="30">30</button>
+        </div>
+      </div>
+
+      <!-- Lives (Battery) -->
+      <div class="section lives-section">
+        <label class="section-label">BATTERY LIVES</label>
+        <div class="option-group" id="livesGroup">
+          <button class="option-btn" data-value="1">1<span class="sub-label">&#x1F50B;</span></button>
+          <button class="option-btn" data-value="3">3<span class="sub-label">&#x1F50B;&#x1F50B;&#x1F50B;</span></button>
+          <button class="option-btn" data-value="5">5<span class="sub-label">&#x1F50B;&#x1F50B;&#x1F50B;&#x1F50B;&#x1F50B;</span></button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="section actions-section">
+        <button id="createRoomBtn" class="action-btn primary-btn" disabled>CREATE ROOM</button>
+        <div class="or-divider">— OR —</div>
+        <div class="join-row">
+          <input type="text" id="roomCodeInput" class="input-field code-input" placeholder="ROOM CODE" maxlength="6" autocomplete="off">
+          <button id="joinRoomBtn" class="action-btn secondary-btn">JOIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Waiting Modal -->
+  <div id="waitingModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>ROOM CREATED</h2>
+      <div class="room-code-display">
+        <span class="room-code-label">SHARE THIS CODE:</span>
+        <span id="roomCodeDisplay" class="room-code"></span>
+        <!-- UI CHANGE: Copy button moved below the room code for better
+             accessibility and thumb-reach on mobile -->
+        <div class="copy-row">
+          <button id="copyRoomCodeBtn" class="copy-btn copy-btn-block" title="Copy room code">&#x1F4CB; COPY CODE</button>
+          <span id="copyRoomCodeFeedback" class="copy-feedback hidden">COPIED!</span>
+        </div>
+      </div>
+      <div class="player-list-section">
+        <label class="section-label">PLAYERS</label>
+        <div id="playerList" class="player-list"></div>
+      </div>
+      <button id="startGameBtn" class="action-btn primary-btn" disabled>WAITING FOR PLAYERS...</button>
+      <button id="leaveRoomBtn" class="action-btn danger-btn">LEAVE ROOM</button>
+    </div>
+  </div>
+
+  <!-- Status Messages -->
+  <div id="statusMessage" class="status-message hidden"></div>
+
+  <script src="js/supabase-client.js"></script>
+  <script src="js/lobby.js"></script>
+</body>
+</html>
